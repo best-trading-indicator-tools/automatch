@@ -26,6 +26,17 @@ Plus two files you fill in: [`preferences.md`](skills/dating-swiper/preferences.
 - [Claude Code](https://claude.com/claude-code) or Claude Desktop.
 - [Pinky](https://github.com/DIYgod/pinky), free and open source. It is the tool that lets an AI agent use your phone while you watch. It is not mine; all credit to its author.
 
+## Why Pinky
+
+I tried four ways to let Claude use my iPhone before this one worked:
+
+| Option | What happened |
+| --- | --- |
+| iPhone Mirroring | Not available where I live (France): the app quits. |
+| WebDriverAgent with Xcode | Needs a working Apple developer account to sign the helper. Mine was closed. |
+| Tapkit | Works without Xcode, but $49 per phone per month. |
+| **Pinky** | Free, open source, no developer account, nothing to install on my iPhone. Set up in a few minutes. |
+
 ## Tutorial
 
 ### 1. Install Pinky and connect your phone
@@ -40,8 +51,10 @@ Or download it from the [Pinky releases](https://github.com/DIYgod/pinky/release
 
 Then plug your phone in with a cable and unlock it:
 
-- **iPhone**: tap Trust, then turn on Developer Mode in Settings › Privacy & Security. On iOS 17.4 to 26, Pinky installs a small helper app on the phone once.
+- **iPhone**: tap Trust, then turn on Developer Mode in Settings › Privacy & Security (the phone restarts). Xcode must be installed on the Mac, in a version recent enough for your iOS: Pinky uses a file that ships with it. You do not need a developer account. On iOS 27 nothing is installed on the phone; on iOS 17.4 to 26, Pinky installs a small helper app once.
 - **Android**: turn on USB debugging in Developer options, then tap Allow.
+
+If the Mac only sees the phone over Wi-Fi, unplug it and plug it back in.
 
 Pinky is in pre-alpha and these steps change: follow the [Pinky README](https://github.com/DIYgod/pinky#readme) if something differs.
 
@@ -90,7 +103,12 @@ Do this on several dozen profiles. The "why" matters more than the score: "6, th
 
 **The score is yours.** A 7 for you is not a 7 for someone else. The scale only has to be consistent with itself: you set where "like" starts (7 for me), where "super-like" starts (8), and Claude learns what each number looks like from your answers.
 
-**My own run:** 49 profiles in two rounds. On the second round of 20, Claude made the same decision as me on 18 and was within one point of my score on 15. Its misses were profiles it passed that I would have liked, so I told it to always look at every photo before passing.
+**How my own onboarding went** (49 profiles, two rounds, one evening):
+
+- **Round 1, 29 profiles.** Claude proposed like or pass with its reasons; I answered with my verdict, my score and why. After each answer it restated what it understood as a general rule, and I confirmed or corrected. It was bad at first: 3 of its first 4 "like" proposals were wrong. It was too generous, it ticked boxes instead of judging what I actually look at, and it stopped at the first photo.
+- **It wanted to stop after 13 profiles. I said no.** It asked again after 29; I asked for 20 more. Do not let it cut the onboarding short.
+- **Round 2, 20 profiles.** Now Claude gave its score first, with a numbered list of the flaws it counted. Same decision as me on 18 out of 20, score within one point on 15, no decision error on the last 8. Its two misses were profiles it passed that I would have liked.
+- **After that**, I kept correcting it during normal sessions. Every correction still becomes a rule, so it keeps getting closer.
 
 **Hard rules.** Some things are a no whatever the score, and you set those too. Mine, as an example:
 
@@ -113,7 +131,13 @@ Now Claude only stops for the profiles that matter:
 - **At or above your threshold**: it likes.
 - **Top score, every criterion met**: it stops and shows you the profile with 3 comment drafts. You pick one, or say no.
 
-Every 10 profiles or so you get a recap. Say "stop" at any time, or press Stop in Pinky.
+Every 10 profiles or so you get a recap: how many seen, the likes with their score and reason, the passes grouped by reason. Say "stop" at any time, or press Stop in Pinky. You can also overrule it live ("pass", "rewind and like").
+
+Tips from my sessions:
+
+- Keep sessions to 20 or 30 profiles.
+- Do not swipe by hand on the phone while Claude is working: cards disappear under it and it loses track.
+- On Tinder, the Super Like button sends at once, with no message. Decide before Claude taps.
 
 ### 7. Reply to your matches
 
@@ -128,11 +152,13 @@ Claude reads the whole chat and the profile, then gives you 3 ranked drafts in t
 | | Hinge | Tinder | Bumble |
 | --- | --- | --- | --- |
 | Profile layout | One long page, scroll down | Card stack, tap the right side for the next photo | One long page, scroll down |
-| Like | Heart on a photo or prompt | Like button | Like button |
+| Like | Heart on a photo or prompt | Like button | Swipe right |
 | Super-like | Rose (with a comment) | Super Like (sends at once, no text) | SuperSwipe |
 | Good to know | Location and home town are different fields | Passport Mode, ads and Double Date cards in the stack | A reply countdown once a match writes first |
 
 Claude reads the screen again before every tap, so it keeps working when an app moves a button.
+
+**How tested each one is:** Hinge is where I did the onboarding and most sessions. Tinder has had several full sessions (about 190 cards on the first day). Bumble is the least tested: I used it mostly to read matches and draft replies, and Claude has only passed on profiles there, never liked. Expect it to feel its way on Bumble the first time.
 
 ## Safety rules built into the skills
 

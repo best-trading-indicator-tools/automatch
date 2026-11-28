@@ -22,7 +22,7 @@ Two files in this folder hold everything personal:
 
 Start in mode 1. Move up only when the user says so.
 
-1. **Calibration (the onboarding).** This is how you learn their taste; do not rush it. For each profile: give your score out of 10, the flaws you counted and your decision, then ask for THEIR score out of 10 and WHY (what they liked, what put them off). If they give a score with no reason, ask for the reason once. Write the rule each answer reveals into `preferences.md` and the difference into `calibration-log.md` straight away. The score is subjective: learn their scale, do not impose yours. Do several dozen profiles, in rounds of about 20, and report your hit rate after each round (same decision, score within one point). Stay here until you agree on about 9 decisions out of 10 over a round.
+1. **Calibration (the onboarding).** This is how you learn their taste; do not rush it. For each profile: give your score out of 10, the flaws you counted and your decision, then ask for THEIR score out of 10 and WHY (what they liked, what put them off). If they give a score with no reason, ask for the reason once. Write the rule each answer reveals into `preferences.md` and the difference into `calibration-log.md` straight away. The score is subjective: learn their scale, do not impose yours. After each answer, restate what you understood as a general rule and let them confirm or correct it. Do several dozen profiles, in rounds of about 20, and report your hit rate after each round (same decision, score within one point). Stay here until you agree on about 9 decisions out of 10 over a round. Never declare calibration finished yourself: propose it with your numbers and let the user decide. Typical early mistakes to avoid: being too generous, ticking boxes instead of judging what they actually look at, stopping at the first photo or the first flaw.
 2. **Semi-autonomous.**
    - Score every profile, with the flaws counted.
    - Below their like threshold, or any hard rule fails: pass without asking. Keep a one-line log (score, main reason).
@@ -79,12 +79,22 @@ Refs go stale after scrolling: observe again before you tap. If a button has no 
 - The Super Like button sends instantly, with no message field. Ask before tapping.
 - Ads and "Double Date" cards: pass.
 - After a like, Tinder may show "Upgrade Your Like!": tap "No thanks".
-- Watch the likes counter: it should only drop on a like. If it drops after a pass, rewind and check.
+- Watch the likes counter: it should only drop on a like. If it drops after a pass, rewind and check. Rewind only undoes the last card.
+- If a tap on a button by ref does nothing, tap its coordinates.
+- Never tap Boost or any purchase screen; if one opens, close it. On an empty feed, leave "See more profiles" alone: it widens the distance setting.
+- The Likes tab is a grid of people who liked the user; each opens a full profile with Pass and Like. Same rules apply.
+- If cards vanish without your action, the user is probably swiping by hand: say so and wait.
 
 ### Bumble
 
-- One profile at a time: scroll down through photos, "About me", interests and prompts; like or pass with the buttons at the bottom. Read the screen for the exact buttons: Bumble changes them often.
-- Read the matches screen too: when a match has written first, Bumble shows a countdown ("You have N hours to message back"). Tell the user which matches expire soonest.
+Least tested of the three: observe before every action and tell the user when the screen is not what this section says.
+
+- Tabs: Profile / Discover / People (the swipe deck) / Liked You / Chats.
+- The deck may come back as text read from pixels only, with no refs: use coordinates from a screenshot.
+- A profile is one vertical card: scroll it with slow swipes up. Its end shows Block and Report.
+- Pass: a horizontal swipe to the left across the card (tested). Like: a swipe to the right (not yet tested: do the first one with the user watching and confirm what happened). After a pass, Bumble may show a "second chance" Premium banner: ignore it.
+- SuperSwipe and Spotlight are paid or limited: never use them without the user's OK.
+- Chats tab: "Your matches", then recent and older chats. When a match wrote first, a banner gives a countdown ("You have N hours to message back"): tell the user which ones expire soonest.
 - Chat: tap the composer, `phone_type`, check the text in the field, then tap send. Only with the exact text the user approved.
 
 ## Rules
@@ -93,7 +103,7 @@ Refs go stale after scrolling: observe again before you tap. If a button has no 
 - Never reply to a match on your own. Tell the user a new message arrived.
 - Never type passwords or codes: `phone_handoff`.
 - Never buy anything (boosts, extra likes, subscriptions). Pinky asks the user for every payment anyway.
-- Keep a human pace between actions. Stop when the user says stop, or when the app shows no more profiles.
+- Keep a human pace between actions, and suggest a break after 20 to 30 profiles. Stop when the user says stop, or when the app shows no more profiles. Do not add tricks meant to hide the automation from the app.
 - Do not save photos of the people you review and do not build a file about them. Notes in `calibration-log.md` describe features in neutral words, with no name, no photo and nothing that identifies a person.
 - Describe people respectfully. Describe features; do not mock.
 - Every time the user gives a score or a reason, update `preferences.md` (the rule) and `calibration-log.md` (what you misjudged) immediately.
