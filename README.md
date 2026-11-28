@@ -72,13 +72,34 @@ Claude asks you the questions in `preferences.md` and writes your answers: what 
 
 ![Your preferences](docs/images/preferences.png)
 
-### 5. Calibrate on about 20 profiles
+### 5. The onboarding: teach Claude your taste (the important part)
+
+This is what makes it work. Attraction is subjective, so Claude cannot guess your type: you show it, one profile at a time.
 
 > Do my Hinge, calibration mode.
 
-For each profile Claude gives its score and its decision, then waits for yours. Every time you disagree, it writes the rule down. On my own account, after two rounds it made the same decision as me on 18 profiles out of 20.
+For each profile:
+
+1. Claude reads everything and gives **its score out of 10**, the reasons, and its decision.
+2. You give **your score out of 10** and say **why**: what you liked, what put you off.
+3. Claude writes the rule your answer reveals into `preferences.md` and the log, straight away.
+
+Do this on several dozen profiles. The "why" matters more than the score: "6, the photos are all indoors and she never smiles" teaches a rule, "6" teaches nothing.
 
 ![Calibration](docs/images/calibration.png)
+
+**The score is yours.** A 7 for you is not a 7 for someone else. The scale only has to be consistent with itself: you set where "like" starts (7 for me), where "super-like" starts (8), and Claude learns what each number looks like from your answers.
+
+**My own run:** 49 profiles in two rounds. On the second round of 20, Claude made the same decision as me on 18 and was within one point of my score on 15. Its misses were profiles it passed that I would have liked, so I told it to always look at every photo before passing.
+
+**Hard rules.** Some things are a no whatever the score, and you set those too. Mine, as an example:
+
+- escort and commercial profiles (the skill has a list of signals and gives a risk level)
+- people in Tinder Passport Mode, or with nothing in the profile showing they really live nearby
+- too far from me
+- outside my age range, or with kids
+
+Yours will be different. Write them in `preferences.md`.
 
 ### 6. Let it run
 

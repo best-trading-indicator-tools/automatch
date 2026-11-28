@@ -22,7 +22,7 @@ Two files in this folder hold everything personal:
 
 Start in mode 1. Move up only when the user says so.
 
-1. **Calibration.** For each profile, give your score out of 10, the flaws you counted and your decision, then wait for theirs. Log every difference in `calibration-log.md` with the rule it reveals. Stay here until you agree on about 9 decisions out of 10 over 20 profiles.
+1. **Calibration (the onboarding).** This is how you learn their taste; do not rush it. For each profile: give your score out of 10, the flaws you counted and your decision, then ask for THEIR score out of 10 and WHY (what they liked, what put them off). If they give a score with no reason, ask for the reason once. Write the rule each answer reveals into `preferences.md` and the difference into `calibration-log.md` straight away. The score is subjective: learn their scale, do not impose yours. Do several dozen profiles, in rounds of about 20, and report your hit rate after each round (same decision, score within one point). Stay here until you agree on about 9 decisions out of 10 over a round.
 2. **Semi-autonomous.**
    - Score every profile, with the flaws counted.
    - Below their like threshold, or any hard rule fails: pass without asking. Keep a one-line log (score, main reason).
