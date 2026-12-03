@@ -7,6 +7,7 @@ Claude reads this file before every session. Write it in your own words. If you 
 - Like from: `7`/10
 - Super-like candidate from: `8`/10, and every criterion below is met
 - Are likes free for me (unlimited plan)? `yes / no` — if no, Claude asks before each like
+- Comment with every like? `no / yes, ask me each time / yes, standing OK` — with a standing OK, Claude writes and sends the comment itself (a comment makes a like more visible on Hinge)
 
 ## What I find attractive
 

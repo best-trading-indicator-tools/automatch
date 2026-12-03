@@ -138,6 +138,9 @@ Tips from my sessions:
 - Keep sessions to 20 or 30 profiles.
 - Do not swipe by hand on the phone while Claude is working: cards disappear under it and it loses track.
 - On Tinder, the Super Like button sends at once, with no message. Decide before Claude taps.
+- On Hinge, a like with a comment gets noticed more than a plain like. Turn it on in `preferences.md` once you trust the drafts.
+- The best photo is often the last one. Claude scrolls to the end of every profile before it decides; let it.
+- If a call comes in mid-session, Claude reopens the app and carries on. If a profile vanished before it decided, it brings it back with Hinge's "Undo last skip".
 
 ### 7. Reply to your matches
 
@@ -162,7 +165,7 @@ Claude reads the screen again before every tap, so it keeps working when an app 
 
 ## Safety rules built into the skills
 
-- **Nothing is sent in your name without your OK.** Super-likes, comments and messages always wait for you, on the exact text.
+- **Nothing is sent in your name without your OK.** Super-likes and messages always wait for you, on the exact text. Comments sent with a like wait too, unless you give a standing OK for them in `preferences.md`.
 - **No purchases.** Pinky asks you before any payment anyway.
 - **No passwords or codes.** Pinky hides them from Claude and hands the phone back to you.
 - **No photos saved, no file about anyone.** The log holds rules, not people.

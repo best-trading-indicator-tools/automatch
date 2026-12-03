@@ -27,6 +27,7 @@ Start in mode 1. Move up only when the user says so.
    - Score every profile, with the flaws counted.
    - Below their like threshold, or any hard rule fails: pass without asking. Keep a one-line log (score, main reason).
    - At or above the threshold: like without asking, if they said likes are free for them. Otherwise ask.
+   - If `preferences.md` gives a standing OK for like comments, send every like with a comment from the `dating-openers` skill without asking. Otherwise like without a comment, or ask.
    - Top scores that meet every criterion: this is a super-like candidate (rose on Hinge, Super Like on Tinder, SuperSwipe on Bumble). Stop and ask, with 3 comment drafts from the `dating-openers` skill.
    - Every ~10 profiles, give a short recap: seen, passed, liked, super-likes left.
 3. **Autonomous likes.** Only if they say so explicitly. Even then: no super-likes, no comments, no messages without them.
@@ -35,9 +36,11 @@ Start in mode 1. Move up only when the user says so.
 
 Judging from the first photo gives false negatives: the best photo is often further down.
 
-1. Go through ALL photos, one screen at a time, so every photo is whole in at least one screenshot (`phone_observe { screenshot: true }`). A scrolled screenshot often cuts a photo in half: before you count a photo as "no face", make sure the whole photo was on screen.
+1. Go through ALL photos down to the LAST one, one screen at a time, so every photo is whole in at least one screenshot (`phone_observe { screenshot: true }`). A scrolled screenshot often cuts a photo in half: before you count a photo as "no face", make sure the whole photo was on screen.
 2. Read every text field: prompts, bio, job, education, location, lifestyle fields. Some are in a horizontal scroller you must swipe sideways. Home town is not where she or he lives now.
 3. Read emoji-only answers and photo backgrounds from the screenshot: the element list skips them.
+
+When the face is hidden or far away in the first photos, the last photos decide: never like or pass before you have seen them.
 
 Only a hard rule based on a written field (for example "has children" when the user wrote "no kids") may pass without looking at every photo.
 
@@ -55,7 +58,8 @@ Apply `preferences.md` in this order:
 
 Give a risk level (low / medium / high) on every profile you are about to like, with the signals seen. High = pass.
 
-- Strong: a Telegram, WhatsApp, Snap or Instagram handle used as the pitch; an explicit offer; money words ("generous", "spoil me"); "looking for people to create content with".
+- Strong: a Telegram, WhatsApp or Snap handle used as the pitch; an explicit offer; money words ("generous", "spoil me"); "looking for people to create content with".
+- An Instagram handle on its own is NOT a signal: many real people put theirs. Count it only next to other signals.
 - Medium (several together): no job and no education, not verified, only studio or pro photos, several photos with nobody in them (buildings, hotels, quotes), a very short or brand-new profile.
 
 ## Doing the action
@@ -66,6 +70,9 @@ Refs go stale after scrolling: observe again before you tap. If a button has no 
 
 - Feed: one profile at a time, scroll down through photos and prompts.
 - Like: tap the heart on a photo or a prompt ("Like …'s photo") → a sheet opens with the keyboard → `done` → send the like.
+- Like with a comment: same sheet → tap "Edit comment" → `phone_type` the text → tap `done` FIRST (the keyboard hides the send button) → send. Check the text on screen before sending.
+- Hinge sometimes moves to the next profile on its own (after a like, or when a call or notification comes in). If a profile vanished before you decided, tap "Undo last skip" to bring it back, then decide.
+- If another app comes to the front (a phone call), `phone_launch` Hinge again and observe before tapping.
 - Rose: same sheet → type the approved comment into "Edit comment" → `done` → "Send a Rose". Note how many remain.
 - Pass: tap "Skip …" (the X).
 - "Take another look" shows profiles again: re-apply the earlier decision and keep going.
@@ -99,7 +106,7 @@ Least tested of the three: observe before every action and tell the user when th
 
 ## Rules
 
-- Never send a super-like, a comment or a message without the user's explicit OK on that profile and that text.
+- Never send a super-like, a comment or a message without the user's explicit OK on that profile and that text. The one exception: comments sent with a like, when `preferences.md` gives a standing OK for them. Super-likes and messages to matches always wait.
 - Never reply to a match on your own. Tell the user a new message arrived.
 - Never type passwords or codes: `phone_handoff`.
 - Never buy anything (boosts, extra likes, subscriptions). Pinky asks the user for every payment anyway.
